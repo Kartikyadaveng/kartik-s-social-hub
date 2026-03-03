@@ -1,0 +1,51 @@
+export interface User {
+  _id: string;
+  username: string;
+  displayName: string;
+  email: string;
+  avatar?: string;
+  bio?: string;
+  followers: string[];
+  following: string[];
+  isOnline?: boolean;
+  lastSeen?: string;
+  createdAt: string;
+}
+
+export interface Post {
+  _id: string;
+  author: User;
+  caption: string;
+  media: { url: string; type: "image" | "video" }[];
+  likes: string[];
+  comments: Comment[];
+  createdAt: string;
+}
+
+export interface Comment {
+  _id: string;
+  author: User;
+  text: string;
+  createdAt: string;
+}
+
+export interface Message {
+  _id: string;
+  sender: User;
+  receiver: User;
+  text: string;
+  createdAt: string;
+  read: boolean;
+}
+
+export interface Conversation {
+  _id: string;
+  participant: User;
+  lastMessage: Message;
+  unreadCount: number;
+}
+
+export interface AuthResponse {
+  token: string;
+  user: User;
+}
